@@ -14,6 +14,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14.5px
 .main>.stage{position:absolute;inset:0}
 .hd .hb{border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:8px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;padding:5px 8px;flex:none;white-space:nowrap}
 .hd .hb.off{opacity:.55;text-decoration:line-through}
+.hd .hb.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.dragghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-120%);background:var(--ac2,#e8590c);color:#fff;font:600 13px/1.3 "Segoe UI",sans-serif;padding:6px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;display:flex;flex-direction:column;align-items:center}
+.dragghost small{font-weight:400;opacity:.85;font-size:11px}
 .nolbl .lbl3d{display:none}
 /* ngăn kéo bên phải: hướng dẫn, kết quả, câu hỏi – hiện khi chạm hoặc rê chuột */
 .side{position:absolute;top:0;right:0;bottom:0;width:min(380px,90vw);z-index:20;transform:translateX(100%);transition:transform .28s ease;box-shadow:-6px 0 22px rgba(0,0,0,.18)}

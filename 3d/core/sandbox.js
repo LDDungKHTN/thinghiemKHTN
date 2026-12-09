@@ -209,10 +209,10 @@ export function sandbox(lab, stage, { panel, onSelect } = {}) {
   function applyV(v, L = Math.min(1, levelOf(v))) { const s = v.s || {}; v.v.set({ level: L, color: v.cur.c.getHex(), op: v.cur.op, ppt: s.ppt || null, cloud: s.cloud || 0, cloudC: s.cloudC, bubbles: s.bubbles || 0, gas: s.gas || null, solid: s.solid || null, layer: s.layer || null, mirror: s.mirror || 0 }); }
 
   // ---------- hộp đựng hoá chất (lấy từ tủ) ----------
-  function makeContainer(id) {
+  function makeContainer(id, at) {
     const c = findChem(id); if (!c) return;
-    const ex = items.find(o => o.cont && o.chem.id == id); if (ex) { select(ex); toast(`${c.n} đã có trên bàn.`); return ex; }
-    const pos = freeSpot(.03).setY(0), P = [pos.x, 0, pos.z];
+    const ex = items.find(o => o.cont && o.chem.id == id); if (ex) { if (at) { detach(ex); ex.g.position.set(at.x, 0, at.z); } select(ex); toast(`${c.n} đã có trên bàn${at ? ' – đã chuyển tới chỗ mới' : ''}.`); return ex; }
+    const pos = at ? at.clone().setY(0) : freeSpot(.03).setY(0), P = [pos.x, 0, pos.z];
     const b = c.paper ? paperPack(lab, P, { name: c.n, color: c.solid.c }) : c.k == 'gas' ? gasJar(lab, P, { name: c.n, color: c.c }) : c.k == 'sol' ? solidDish(lab, P, { name: c.n, kind: c.solid.kind, color: c.solid.c, metal: !!c.solid.metal }) : bottle(lab, P, { name: c.n, color: c.c, liquid: true, tag: c.tag || '#fffdf5' });
     const it = { type: 'chem', name: c.n, g: b.g, R: .03, cont: b, chem: c, label: false, mass: 120 };
     return add(it, pos);
@@ -280,7 +280,7 @@ export function sandbox(lab, stage, { panel, onSelect } = {}) {
   // ---------- các dụng cụ ----------
   const MAKE = {
     tube(p) {   // ống nghiệm không tự đứng được: cắm vào giá (chưa có giá thì lấy giá ra trước)
-      let r = items.find(o => o.type == 'rack' && !o.hidden && o.slots.some(s => !s)); if (!r) r = MAKE.rack();
+      let r = items.find(o => o.type == 'rack' && !o.hidden && o.slots.some(s => !s) && (!p || xz(o.g.position, p) < .25)); if (!r) r = MAKE.rack(p);
       const it = makeVessel('tube', p), i = r.slots.findIndex(s => !s); r.slots[i] = it; it.on = r; it.slot = i; it.g.position.copy(r.slotPos[i]); return it; }, b100: p => makeVessel('b100', p), b250: p => makeVessel('b250', p), flask: p => makeVessel('flask', p), erlen: p => makeVessel('erlen', p),
     rack(p) { const r = rack(lab, [0, 0, 0], 6, .045); return add({ type: 'rack', name: 'Giá ống nghiệm', g: r.g, R: .17, slots: Array(6).fill(null), lbY: .1, get slotPos() { return [0, 1, 2, 3, 4, 5].map(i => r.slot(i).add(this.g.position)); } }, p); },
     burner(p) {
@@ -473,8 +473,10 @@ export function sandbox(lab, stage, { panel, onSelect } = {}) {
 
   const api = {
     items, get sel() { return sel; }, select,
-    take(id) { const p = null; if (id.startsWith('slide:')) return makeSlide(id.slice(6), p); const f = MAKE[id]; if (!f) return; const it = f(p); if (it.circuit) rebuildCircuit(); select(it); return it; },
-    takeChem: id => makeContainer(id), remove, transfer, drop, tap,
+    /** lấy dụng cụ ra bàn; p (điểm trên bàn) khi người dùng kéo thả vào đúng chỗ */
+    take(id, p = null) { if (p) p = V3(clamp(p.x, -.7, .7), 0, clamp(p.z, -.35, .35)); const it = id.startsWith('slide:') ? makeSlide(id.slice(6), p) : MAKE[id] && MAKE[id](p); if (!it) return;
+      if (p && it.type != 'tube') drop(it); if (it.circuit) rebuildCircuit(); select(it); return it; },
+    takeChem(id, p = null) { if (p) p = V3(clamp(p.x, -.7, .7), 0, clamp(p.z, -.35, .35)); return makeContainer(id, p); }, remove, transfer, drop, tap,
     clear() { [...items].forEach(remove); },
     pump: s => lab.pump(s),
   };

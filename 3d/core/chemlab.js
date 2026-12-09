@@ -181,16 +181,19 @@ export function chemBench(lab, opt) {
     }
   });
   const api = {
-    T, B, lamp, select, get sel() { return sel; },
-    add: (id, i) => add(B.find(b => b.r.id == id), i),
+    T, B, lamp, lab, select, get sel() { return sel; },
+    add: (id, i) => { const b = B.find(b => b.r.id == id); if (b) add(b, i); },
     /** Lấy hoá chất từ tủ: đặt lọ/đĩa/bình khí lên bàn (nếu chưa có) rồi cho vào ống đang chọn */
-    addCat(id) {
+    /** Lấy hoá chất từ tủ: CHỈ đặt lọ / đĩa / bình khí lên bàn (at = điểm trên bàn khi kéo thả); muốn cho vào ống thì bấm vào lọ trên bàn */
+    addCat(id, at) {
       let b = B.find(x => x.r.id == id);
       if (!b) { const c = findChem(id); if (!c) return; const r = { id: c.id, n: c.n, c: c.c, k: c.k, solid: c.solid, max: c.max, tag: c.tag, paper: c.paper };
-        const j = nExtra++, pos = [-rackHalf - .2 - (j % 4) * .068, 0, -.14 - Math.floor(j / 4) * .085];
-        R.push(r); b = makeB(r, pos); B.push(b); lab.clickable(b.g, () => add(b)); sfx('clink', { vol: .3 }); }
-      if (b.r.k == 'gas' && !(level(T[sel]) > 0)) { toast('Hãy cho dung dịch vào ống nghiệm trước rồi mới sục khí.'); return; }
-      add(b);
+        const j = nExtra++, pos = at ? [at.x, 0, at.z] : [-rackHalf - .2 - (j % 4) * .068, 0, -.14 - Math.floor(j / 4) * .085];
+        R.push(r); b = makeB(r, pos); B.push(b); lab.clickable(b.g, () => add(b)); sfx('clink', { vol: .3 });
+        b.lb = lab.label(b.g, c.n, [0, b.r.k == 'sol' || b.r.paper ? .03 : .1, 0]);
+        toast(`Đã lấy <b>${c.n}</b> ra bàn. Bấm vào ${c.k == 'gas' ? 'bình khí' : c.k == 'sol' ? 'đĩa' : 'lọ'} để cho vào ống nghiệm đang chọn.`); }
+      else { if (at) { b.g.position.set(at.x, 0, at.z); b.home = b.g.position.clone(); } toast(`${b.r.n} đã có trên bàn${at ? ' – đã chuyển tới chỗ mới' : ''}. Bấm vào để cho vào ống nghiệm đang chọn.`); }
+      return b;
     },
     clean() { sfx('splash'); const t = T[sel]; t.items = []; t.age = 0; if (t.heat) api.heat(); draw(sel); },
     heat() {
@@ -243,10 +246,10 @@ export function benchUI(bench, host, opt) {
     tu.innerHTML = `<div class="row">${Object.keys(GN).map(g => `<button class="btn ${TS.g == g ? 'on' : 'g'}" data-tg="${g}">${GN[g]}</button>`).join('')}</div>
     <div class="row">${Object.keys(SN).map(k => `<button class="btn ${TS.st == k ? 'on' : 'g'}" data-ts="${k}">${SN[k]}</button>`).join('')}</div>
     <div class="row">${list.map(c => `<button class="btn g" data-cat="${c.id}" title="${c.f}"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#${new THREE.Color(c.c).getHexString()};border:1px solid #888"></i>${c.n} <small style="opacity:.7">${c.f}</small></button>`).join('') || '<i>Chưa có</i>'}</div>
-    <p class="sm">Bấm vào hoá chất để lấy ra bàn và cho vào <b>ống đang chọn</b>. Chất khí được <b>sục</b> vào dung dịch qua ống dẫn.</p>`;
+    <p class="sm">Bấm (hoặc <b>nhấn giữ rồi kéo thả</b> tới chỗ mong muốn) để đặt lọ / đĩa / bình khí lên bàn. Sau đó bấm vào lọ trên bàn để cho vào <b>ống nghiệm đang chọn</b>; chất khí được sục vào dung dịch qua ống dẫn.</p>`;
     tu.querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TS.g = b.dataset.tg; drawTu(); });
     tu.querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { TS.st = b.dataset.ts; drawTu(); });
-    tu.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => bench.addCat(b.dataset.cat));
+    tu.querySelectorAll('[data-cat]').forEach(b => { b.onclick = () => bench.addCat(b.dataset.cat); bench.lab.dragFromUI(b, b.textContent, p => bench.addCat(b.dataset.cat, p)); });
   };
   host.querySelector('[data-tu]').onclick = () => { tu.hidden = !tu.hidden; if (!tu.hidden) drawTu(); };
   const sync = () => host.querySelectorAll('[data-t]').forEach(b => { b.classList.toggle('on', +b.dataset.t == bench.sel); b.classList.toggle('g', +b.dataset.t != bench.sel); });

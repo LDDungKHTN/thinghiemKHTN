@@ -28,6 +28,27 @@ export const CAT = [
   { id: 'nacls', n: 'Muối ăn', f: 'NaCl', g: 'vc', st: 'r', c: 0xf4f6f8, k: 'sol', solid: S('powder', 0xf4f6f8), dis: 1, ion: ['Na', 'Cl'] },
   { id: 'cuso4s', n: 'CuSO₄·5H₂O', f: 'CuSO₄·5H₂O', g: 'vc', st: 'r', c: 0x2f8fe0, k: 'sol', solid: S('powder', 0x2f8fe0), dis: 1, ion: ['Cu', 'SO4'], tint: 0x1f74d6 },
   { id: 'kmno4s', n: 'KMnO₄ (tinh thể)', f: 'KMnO₄', g: 'vc', st: 'r', c: 0x3b1a4a, k: 'sol', solid: S('powder', 0x3b1a4a), dis: 1, tint: 0x8e2a9e, mno4: 1 },
+  // — bổ sung theo SGK KHTN 6 (vật liệu, hỗn hợp), KHTN 8 (Bài 8–12: acid, base, oxide, muối, phân bón), KHTN 9 —
+  { id: 'k', n: 'Kali (potassium)', f: 'K', g: 'vc', st: 'r', c: 0xcfd3d8, k: 'sol', solid: S('chunk', 0xcfd3d8, 1), metal: 'K', max: 1 },
+  { id: 'agday', n: 'Dây bạc', f: 'Ag', g: 'vc', st: 'r', c: 0xd8dcdf, k: 'sol', solid: S('wire', 0xd8dcdf, 1), metal: 'Ag', max: 1 },
+  { id: 'naohs', n: 'NaOH rắn (viên)', f: 'NaOH', g: 'vc', st: 'r', c: 0xf6f6f2, k: 'sol', solid: S('chunk', 0xf6f6f2), dis: 1, ion: ['Na', 'OH'], base: 1, exo: 1 },
+  { id: 'cuso4k', n: 'CuSO₄ khan', f: 'CuSO₄', g: 'vc', st: 'r', c: 0xf2f2ee, k: 'sol', solid: S('powder', 0xf2f2ee), dis: 1, ion: ['Cu', 'SO4'], tint: 0x1f74d6, hydr: 1 },
+  { id: 'feso4s', n: 'FeSO₄ tinh thể', f: 'FeSO₄·7H₂O', g: 'vc', st: 'r', c: 0x9fd49a, k: 'sol', solid: S('powder', 0x9fd49a), dis: 1, ion: ['Fe2', 'SO4'], tint: 0xa8d8a0 },
+  { id: 'mgo', n: 'Bột MgO', f: 'MgO', g: 'vc', st: 'r', c: 0xfafafa, k: 'sol', solid: S('powder', 0xfafafa), oxide: 'Mg' },
+  { id: 'zno', n: 'Bột ZnO', f: 'ZnO', g: 'vc', st: 'r', c: 0xf6f6f2, k: 'sol', solid: S('powder', 0xf6f6f2), oxide: 'Zn' },
+  { id: 'al2o3', n: 'Bột Al₂O₃', f: 'Al₂O₃', g: 'vc', st: 'r', c: 0xf4f4f0, k: 'sol', solid: S('powder', 0xf4f4f0), oxide: 'Al' },
+  { id: 'p2o5', n: 'P₂O₅ (bột)', f: 'P₂O₅', g: 'vc', st: 'r', c: 0xffffff, k: 'sol', solid: S('powder', 0xffffff), dis: 1, acid: 1, ion: ['H', 'PO4'] },
+  { id: 'kno3', n: 'KNO₃ (diêm tiêu)', f: 'KNO₃', g: 'vc', st: 'r', c: 0xf6f6f2, k: 'sol', solid: S('powder', 0xf6f6f2), dis: 1, ion: ['K', 'NO3'] },
+  { id: 'kcl', n: 'Phân kali (KCl)', f: 'KCl', g: 'vc', st: 'r', c: 0xe8b0a0, k: 'sol', solid: S('powder', 0xe8b0a0), dis: 1, ion: ['K', 'Cl'] },
+  { id: 'nh4cl', n: 'NH₄Cl', f: 'NH₄Cl', g: 'vc', st: 'r', c: 0xf8f8f4, k: 'sol', solid: S('powder', 0xf8f8f4), dis: 1, ion: ['NH4', 'Cl'], amm: 1 },
+  { id: 'nh4no3', n: 'Phân đạm NH₄NO₃', f: 'NH₄NO₃', g: 'vc', st: 'r', c: 0xf8f8f4, k: 'sol', solid: S('powder', 0xf8f8f4), dis: 1, ion: ['NH4', 'NO3'], amm: 1, endo: 1 },
+  { id: 'nh42so4', n: 'Phân đạm (NH₄)₂SO₄', f: '(NH₄)₂SO₄', g: 'vc', st: 'r', c: 0xf4f4f0, k: 'sol', solid: S('powder', 0xf4f4f0), dis: 1, ion: ['NH4', 'SO4'], amm: 1 },
+  { id: 'supe', n: 'Phân lân (supe phosphate)', f: 'Ca(H₂PO₄)₂', g: 'vc', st: 'r', c: 0x9a9890, k: 'sol', solid: S('powder', 0x9a9890), dis: 1, acid: .2, ion: ['Ca', 'PO4'] },
+  { id: 'npk', n: 'Phân NPK', f: 'N–P–K', g: 'vc', st: 'r', c: 0x6fa0c8, k: 'sol', solid: S('chunk', 0x6fa0c8), dis: 1, ion: ['NH4', 'K'] },
+  { id: 'i2s', n: 'Iodine (tinh thể)', f: 'I₂', g: 'vc', st: 'r', c: 0x3a2a4a, k: 'sol', solid: S('powder', 0x3a2a4a), i2: 1, tint: 0xb5651d, dis: 1 },
+  { id: 'cat', n: 'Cát', f: 'SiO₂', g: 'vc', st: 'r', c: 0xd8c08a, k: 'sol', solid: S('powder', 0xd8c08a), insol: 1 },
+  { id: 'dat', n: 'Đất', f: 'đất', g: 'vc', st: 'r', c: 0x6e5132, k: 'sol', solid: S('powder', 0x6e5132), insol: 1, muddy: 0xb5946a },
+  { id: 'than', n: 'Than hoạt tính', f: 'C', g: 'vc', st: 'r', c: 0x141414, k: 'sol', solid: S('powder', 0x141414), insol: 1, adsorb: 1 },
   { id: 'q', n: 'Giấy quỳ tím', f: 'quỳ', g: 'vc', st: 'r', c: 0x8e5bd6, k: 'sol', solid: S('strip', 0x8e5bd6), paper: 1, ind: 'qt', max: 1 },
   // ===== VÔ CƠ – LỎNG =====
   { id: 'h2o', n: 'Nước cất', f: 'H₂O', g: 'vc', st: 'l', c: 0xdff1fa, k: 'liq', water: 1 },
@@ -47,6 +68,16 @@ export const CAT = [
   { id: 'na2so4', n: 'dd Na₂SO₄', f: 'Na₂SO₄', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['Na', 'SO4'] },
   { id: 'na2co3', n: 'dd Na₂CO₃', f: 'Na₂CO₃', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['Na', 'CO3'], co3: 'Na', base: .3 },
   { id: 'nacl', n: 'dd NaCl', f: 'NaCl', g: 'vc', st: 'l', c: 0xeef4f6, k: 'liq', ion: ['Na', 'Cl'] },
+  { id: 'hno3', n: 'dd HNO₃ loãng', f: 'HNO₃', g: 'vc', st: 'l', c: 0xf2f6f8, k: 'liq', acid: 1, ion: ['H', 'NO3'], an: 'NO3' },
+  { id: 'h3po4', n: 'dd H₃PO₄', f: 'H₃PO₄', g: 'vc', st: 'l', c: 0xf2f6f8, k: 'liq', acid: .6, ion: ['H', 'PO4'] },
+  { id: 'baoh2', n: 'dd Ba(OH)₂', f: 'Ba(OH)₂', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', base: 1, ion: ['Ba', 'OH'] },
+  { id: 'ki', n: 'dd KI', f: 'KI', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['K', 'I'] },
+  { id: 'kno3d', n: 'dd KNO₃', f: 'KNO₃', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['K', 'NO3'] },
+  { id: 'znso4', n: 'dd ZnSO₄', f: 'ZnSO₄', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['Zn', 'SO4'] },
+  { id: 'alcl3', n: 'dd AlCl₃', f: 'AlCl₃', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['Al', 'Cl'] },
+  { id: 'cacl2', n: 'dd CaCl₂', f: 'CaCl₂', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['Ca', 'Cl'] },
+  { id: 'nh4cld', n: 'dd NH₄Cl', f: 'NH₄Cl', g: 'vc', st: 'l', c: 0xf3f8fa, k: 'liq', ion: ['NH4', 'Cl'], amm: 1 },
+  { id: 'nuocmay', n: 'Nước máy', f: 'H₂O', g: 'vc', st: 'l', c: 0xdcecf3, k: 'liq', water: 1 },
   { id: 'mgcl2', n: 'dd MgCl₂', f: 'MgCl₂', g: 'vc', st: 'l', c: 0xf2f6f8, k: 'liq', ion: ['Mg', 'Cl'] },
   { id: 'kmno4', n: 'dd KMnO₄', f: 'KMnO₄', g: 'vc', st: 'l', c: 0x8e2a9e, k: 'drop', mno4: 1, tag: '#f6e8ff' },
   { id: 'br2', n: 'Nước bromine', f: 'Br₂', g: 'vc', st: 'l', c: 0xf0a020, k: 'liq', br2: 1, tag: '#fff0dc' },
@@ -61,12 +92,20 @@ export const CAT = [
   { id: 'co2', n: 'Khí carbon dioxide', f: 'CO₂', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas', acid: .2, co2: 1 },
   { id: 'so2', n: 'Khí sulfur dioxide', f: 'SO₂', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas', acid: .4, so2: 1 },
   { id: 'nh3k', n: 'Khí ammonia', f: 'NH₃', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas', base: .5 },
+  { id: 'n2', n: 'Khí nitrogen', f: 'N₂', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas' },
+  { id: 'co', n: 'Khí carbon monoxide', f: 'CO', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas' },
+  { id: 'air', n: 'Không khí', f: 'kk', g: 'vc', st: 'k', c: 0xf4fbff, k: 'gas' },
   { id: 'no2', n: 'Khí nitrogen dioxide', f: 'NO₂', g: 'vc', st: 'k', c: 0xa0441a, k: 'gas', acid: .6 },
   // ===== HỮU CƠ – RẮN =====
   { id: 'glus', n: 'Glucose (bột)', f: 'C₆H₁₂O₆', g: 'hc', st: 'r', c: 0xfafaf6, k: 'sol', solid: S('powder', 0xfafaf6), dis: 1, glu: 1 },
   { id: 'sacs', n: 'Đường saccharose', f: 'C₁₂H₂₂O₁₁', g: 'hc', st: 'r', c: 0xfbfbf6, k: 'sol', solid: S('powder', 0xfbfbf6), dis: 1 },
   { id: 'tbs', n: 'Bột tinh bột', f: '(C₆H₁₀O₅)ₙ', g: 'hc', st: 'r', c: 0xf6f3ea, k: 'sol', solid: S('powder', 0xf6f3ea), starch: 1 },
   { id: 'paraffin', n: 'Nến (paraffin)', f: 'CₙH₂ₙ₊₂', g: 'hc', st: 'r', c: 0xf3efe0, k: 'sol', solid: S('chunk', 0xf3efe0), insol: 1 },
+  { id: 'bong', n: 'Bông (cellulose)', f: '(C₆H₁₀O₅)ₙ', g: 'hc', st: 'r', c: 0xfcfcf8, k: 'sol', solid: S('chunk', 0xfcfcf8), insol: 1 },
+  { id: 'mo', n: 'Mỡ lợn (chất béo rắn)', f: 'chất béo', g: 'hc', st: 'r', c: 0xf4ecd6, k: 'sol', solid: S('chunk', 0xf4ecd6), oilyS: 1 },
+  { id: 'xpbanh', n: 'Xà phòng bánh', f: 'RCOONa', g: 'hc', st: 'r', c: 0xe8f0d8, k: 'sol', solid: S('chunk', 0xe8f0d8), dis: 1, base: .15, soap: 1 },
+  { id: 'pvc', n: 'Mảnh nhựa PVC', f: '(–CH₂–CHCl–)ₙ', g: 'hc', st: 'r', c: 0xdfe6ea, k: 'sol', solid: S('sheet', 0xdfe6ea), insol: 1 },
+  { id: 'caosu', n: 'Cao su', f: 'cao su', g: 'hc', st: 'r', c: 0x2b2b2b, k: 'sol', solid: S('chunk', 0x2b2b2b), insol: 1 },
   { id: 'pe', n: 'Mảnh nhựa PE', f: '(–CH₂–CH₂–)ₙ', g: 'hc', st: 'r', c: 0xe8f0f6, k: 'sol', solid: S('sheet', 0xe8f0f6), insol: 1 },
   // ===== HỮU CƠ – LỎNG =====
   { id: 'et', n: 'Ethylic alcohol', f: 'C₂H₅OH', g: 'hc', st: 'l', c: 0xf4f9fb, k: 'liq', alc: 1 },
@@ -78,11 +117,16 @@ export const CAT = [
   { id: 'sac', n: 'dd Saccharose', f: 'C₁₂H₂₂O₁₁', g: 'hc', st: 'l', c: 0xf6f8f4, k: 'liq' },
   { id: 'tb', n: 'Hồ tinh bột', f: '(C₆H₁₀O₅)ₙ', g: 'hc', st: 'l', c: 0xf1efe6, k: 'liq', starch: 1 },
   { id: 'egg', n: 'Lòng trắng trứng', f: 'protein', g: 'hc', st: 'l', c: 0xf3edc8, k: 'liq', protein: 1, tag: '#fffbea' },
+  { id: 'giam', n: 'Giấm ăn', f: 'CH₃COOH ~5%', g: 'hc', st: 'l', c: 0xf6f3e6, k: 'liq', acid: .3, weak: 1, an: 'CH3COO' },
+  { id: 'chanh', n: 'Nước chanh', f: 'acid citric', g: 'hc', st: 'l', c: 0xf3f0c8, k: 'liq', acid: .35, weak: 1 },
+  { id: 'sua', n: 'Sữa tươi', f: 'protein, chất béo', g: 'hc', st: 'l', c: 0xfbfaf4, k: 'liq', protein: 1, milky: 1 },
+  { id: 'dauhoa', n: 'Dầu hoả', f: 'hydrocarbon', g: 'hc', st: 'l', c: 0xf4eed8, k: 'liq', solv: 1 },
   { id: 'glyc', n: 'Glycerol', f: 'C₃H₅(OH)₃', g: 'hc', st: 'l', c: 0xf6f8f8, k: 'liq' },
   { id: 'soap', n: 'Nước xà phòng', f: 'RCOONa', g: 'hc', st: 'l', c: 0xeef2ee, k: 'liq', base: .15, soap: 1 },
   // ===== HỮU CƠ – KHÍ =====
   { id: 'ch4', n: 'Khí methane', f: 'CH₄', g: 'hc', st: 'k', c: 0xf4fbff, k: 'gas' },
   { id: 'c2h4', n: 'Khí ethylene', f: 'C₂H₄', g: 'hc', st: 'k', c: 0xf4fbff, k: 'gas', unsat: 1 },
+  { id: 'c4h10', n: 'Khí butane (gas)', f: 'C₄H₁₀', g: 'hc', st: 'k', c: 0xf4fbff, k: 'gas' },
   { id: 'c2h2', n: 'Khí acetylene', f: 'C₂H₂', g: 'hc', st: 'k', c: 0xf4fbff, k: 'gas', unsat: 1 },
 ];
 export const CATI = Object.fromEntries(CAT.map(c => [c.id, c]));
@@ -128,6 +172,7 @@ export function genericReact(items, heat, age) {
   if (sol.find(x => x.c.cao) && wet) { base += 1; ions.add('Ca'); ions.add('OH'); s.cloud = .4 * (1 - K * .5); s.cloudC = 0xffffff; s.notes.push('Vôi sống tan, phản ứng <b>toả nhiều nhiệt</b>, tạo nước vôi (Ca(OH)₂).'); s.eq.push('CaO + H₂O → Ca(OH)₂'); }
   // khí sục vào dung dịch
   gas.forEach(g => { if (!wet) return; s.bubbles = Math.max(s.bubbles || 0, .5 * (1 - clamp(age / 4, 0, 1)));
+    if (g.c.co2 && ions.has('Ba') && ions.has('OH')) { s.cloud = .8 * K; s.cloudC = 0xffffff; s.op = .5; s.notes.push('Sục khí CO₂ vào dd Ba(OH)₂: xuất hiện <b>kết tủa trắng</b> BaCO₃.'); s.eq.push('CO₂ + Ba(OH)₂ → BaCO₃↓ + H₂O'); }
     if (g.c.co2 && ions.has('Ca') && ions.has('OH')) { s.cloud = .8 * K; s.cloudC = 0xffffff; s.op = .5; s.notes.push('Sục khí CO₂: nước vôi trong bị <b>vẩn đục</b> (CaCO₃ kết tủa trắng).'); s.eq.push('CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O'); }
     if (g.c.cl2) { s.color = mixc(s.color, 0xd6e88a, K * .8); s.op = Math.max(s.op, .4); s.notes.push('Khí chlorine tan một phần trong nước tạo <b>nước chlorine màu vàng nhạt</b>.'); s.eq.push('Cl₂ + H₂O ⇌ HCl + HClO'); acid += .5; }
     if (g.c.so2) s.eq.push('SO₂ + H₂O ⇌ H₂SO₃');
@@ -149,7 +194,20 @@ export function genericReact(items, heat, age) {
   // carbonate + acid → CO₂
   if (acid > 0 && wet) X.filter(x => x.c.co3).forEach(x => { const left = 1 - clamp(age / 20, 0, 1); s.bubbles = Math.max(s.bubbles || 0, .7 * left + .05); if (x.c.k == 'sol') s.solid = { ...x.c.solid, amt: .2 + .8 * left }; s.notes.push(`${x.c.n} <b>sủi bọt khí</b> CO₂.`); s.eq.push(x.c.id == 'nahco3' ? 'NaHCO₃ + HCl → NaCl + CO₂↑ + H₂O' : x.c.co3 == 'Ca' ? 'CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O' : 'Na₂CO₃ + 2HCl → 2NaCl + CO₂↑ + H₂O'); acid = Math.max(0, acid - .5); });
   // oxide base + acid
-  if (acid > 0 && wet) sol.filter(x => x.c.oxide).forEach(x => { const k = clamp(age / (heat ? 8 : 30), 0, 1); s.solid = { ...x.c.solid, amt: 1 - .85 * k }; const cc = x.c.oxide == 'Cu' ? 0x3fa58a : 0xc8892a; s.color = mixc(s.color, cc, k); s.op = .3 + .35 * k; s.notes.push(`${x.c.n} tan dần${heat ? '' : ' (nên đun nhẹ)'}, dung dịch chuyển sang <b>${x.c.oxide == 'Cu' ? 'màu xanh' : 'màu vàng nâu'}</b>.`); s.eq.push(x.c.oxide == 'Cu' ? 'CuO + 2HCl → CuCl₂ + H₂O' : 'Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O'); if (x.c.oxide == 'Cu') ions.add('Cu'); else ions.add('Fe3'); });
+  if (acid > 0 && wet) sol.filter(x => x.c.oxide).forEach(x => { const O = x.c.oxide, k = clamp(age / (heat ? 8 : 30), 0, 1); s.solid = { ...x.c.solid, amt: 1 - .85 * k };
+    const cc = { Cu: 0x3fa58a, Fe3: 0xc8892a }[O]; if (cc) { s.color = mixc(s.color, cc, k); s.op = .3 + .35 * k; }
+    s.notes.push(`${x.c.n} tan dần${heat ? '' : ' (nên đun nhẹ)'}${cc ? `, dung dịch chuyển sang <b>${O == 'Cu' ? 'màu xanh' : 'màu vàng nâu'}</b>` : ', dung dịch không màu'}.`);
+    s.eq.push({ Cu: 'CuO + 2HCl → CuCl₂ + H₂O', Fe3: 'Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O', Mg: 'MgO + 2HCl → MgCl₂ + H₂O', Zn: 'ZnO + 2HCl → ZnCl₂ + H₂O', Al: 'Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O' }[O]); ions.add(O); });
+  // muối ammonium + base, đun nóng → khí NH₃ mùi khai
+  if (has(c => c.amm).length && base > 0 && heat) { s.gas = { c: 0xffffff, amt: .2 }; s.bubbles = Math.max(s.bubbles || 0, .15); s.notes.push('Đun nóng muối ammonium với dung dịch kiềm: có <b>khí mùi khai</b> (NH₃) thoát ra, làm giấy quỳ tím ẩm hoá xanh.'); s.eq.push('NH₄Cl + NaOH → NaCl + NH₃↑ + H₂O (t°)'); }
+  // hoà tan toả nhiệt / thu nhiệt
+  if (wet && has(c => c.exo).length) s.notes.push('Hoà tan NaOH rắn vào nước: dung dịch <b>nóng lên</b> (toả nhiệt).');
+  if (wet && has(c => c.endo).length) s.notes.push('Hoà tan NH₄NO₃ vào nước: ống nghiệm <b>lạnh đi</b> (thu nhiệt).');
+  if (wet && has(c => c.hydr).length) s.notes.push('CuSO₄ khan màu trắng gặp nước chuyển sang <b>màu xanh lam</b> – dùng để nhận biết nước.');
+  // đất / than hoạt tính / sữa
+  const mud = sol.find(x => x.c.muddy); if (mud && wet) { const st = clamp((age - 2) / 20, 0, 1); s.cloud = .85 * (1 - st); s.cloudC = mud.c.muddy; s.ppt = { c: mud.c.c, amt: .3 + .5 * st, settle: st }; s.notes.push(st < .3 ? 'Nước bị <b>đục</b> do các hạt đất lơ lửng (huyền phù).' : 'Để yên: đất <b>lắng dần</b> xuống đáy, lớp nước phía trên trong hơn.'); }
+  if (wet && sol.find(x => x.c.adsorb)) { const k = clamp(age / 25, 0, 1); s.color = mixc(s.color, 0xeef6f8, k); s.op = s.op * (1 - .5 * k); s.notes.push('Than hoạt tính <b>hấp phụ</b> chất màu: dung dịch nhạt màu dần.'); }
+  if (has(c => c.milky).length) { s.cloud = Math.max(s.cloud || 0, .9); s.cloudC = 0xfbfaf4; s.op = Math.max(s.op, .85); s.color = 0xfbfaf4; }
   // trung hoà
   if (acid > 0 && base > 0 && has(c => c.acid && c.k != 'gas').length && has(c => c.base && c.k != 'gas' && !c.co3).length) s.eq.push('Acid + Base → Muối + Nước (phản ứng trung hoà)');
   const ex = base - acid;
@@ -159,6 +217,7 @@ export function genericReact(items, heat, age) {
   const ppt2 = (c, txt, eq) => { const k = clamp(age / 3, 0, 1); s.ppt = { c, amt: .9 * k, settle: clamp((age - 4) / 25, 0, .7) }; s.cloud = .6 * k * (1 - clamp((age - 4) / 25, 0, 1)); s.cloudC = c; s.notes.push(txt); s.eq.push(eq); };
   if (ions.has('Ba') && ions.has('SO4')) ppt2(0xffffff, 'Xuất hiện <b>kết tủa trắng</b> BaSO₄.', 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl');
   if (ions.has('Ag') && ions.has('Cl')) ppt2(mixc(0xffffff, 0x9a9a9a, clamp((age - 15) / 40, 0, .5)), 'Xuất hiện <b>kết tủa trắng</b> AgCl (để ngoài sáng hoá xám dần).', 'AgNO₃ + NaCl → AgCl↓ + NaNO₃');
+  if (ions.has('Ag') && ions.has('I')) ppt2(0xf1e27a, 'Xuất hiện <b>kết tủa vàng</b> AgI.', 'AgNO₃ + KI → AgI↓ + KNO₃');
   if (ions.has('Ca') && ions.has('CO3')) ppt2(0xffffff, 'Xuất hiện <b>kết tủa trắng</b> CaCO₃.', 'Ca(OH)₂ + Na₂CO₃ → CaCO₃↓ + 2NaOH');
   if (ions.has('Ba') && ions.has('CO3')) ppt2(0xffffff, 'Xuất hiện <b>kết tủa trắng</b> BaCO₃.', 'BaCl₂ + Na₂CO₃ → BaCO₃↓ + 2NaCl');
   // kim loại đẩy kim loại yếu hơn ra khỏi dung dịch muối
@@ -175,7 +234,7 @@ export function genericReact(items, heat, age) {
   // tinh bột + iodine
   if (X.find(x => x.c.starch) && has(c => c.i2).length && !heat) { s.color = mixc(s.color, 0x1c1660, K); s.op = .9; s.notes.push('Xuất hiện <b>màu xanh tím</b>: tinh bột tác dụng với iodine.'); }
   // protein
-  if (has(c => c.protein).length && (acid > .3 || heat)) { s.ppt = { c: 0xffffff, amt: .9 * K, settle: clamp((age - 3) / 20, 0, .6) }; s.notes.push(`Lòng trắng trứng <b>đông tụ</b> (kết tủa trắng) ${heat ? 'khi đun nóng' : 'trong môi trường acid'}.`); }
+  if (has(c => c.protein).length && (acid > .3 || heat)) { s.ppt = { c: 0xffffff, amt: .9 * K, settle: clamp((age - 3) / 20, 0, .6) }; s.notes.push(`${has(c => c.protein)[0].c.n} <b>đông tụ</b> (kết tủa trắng) ${heat ? 'khi đun nóng' : 'trong môi trường acid'}.`); }
   // chất lỏng không tan (dầu, ester) nổi thành lớp
   const oily = has(c => c.oily); if (oily.length && wet) { const solvent = has(c => c.solv || c.alc).length; if (!solvent && liq.some(x => !x.c.oily)) { const o = oily.reduce((a, x) => a + x.amt, 0); s.layer = { h: Math.min(.6, o / V * .9), c: oily[0].c.c, op: .7 }; s.color = mixc(0xeef6f8, s.color, .3); s.notes.push(`${oily[0].c.n} <b>không tan</b> trong nước, nổi thành lớp riêng phía trên.`); } else if (solvent) s.notes.push(`${oily[0].c.n} <b>tan</b> trong ${has(c => c.solv).length ? 'xăng' : 'cồn'}.`); }
   // chất rắn không tan

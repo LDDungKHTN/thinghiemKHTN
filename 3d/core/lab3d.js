@@ -102,6 +102,12 @@ export function createLab(host, o = {}) {
   controls.target.set(...opt.target); controls.enableDamping = true; controls.dampingFactor = .08;
   controls.minDistance = opt.minDist; controls.maxDistance = opt.maxDist; controls.maxPolarAngle = Math.PI * .49;
   controls.screenSpacePanning = true; controls.update();
+  controls.maxPolarAngle = Math.PI * .58;   // cho phép hạ thấp góc nhìn ngang mặt bàn; xoay ngang 360° không giới hạn
+  controls.autoRotateSpeed = 2.4;
+  // nút "Xoay 360°": bàn tự quay tròn quanh điểm đang nhìn
+  { const hd = document.querySelector('.hd'), snd = document.getElementById('snd');
+    if (hd && !document.getElementById('rotB')) { const b = document.createElement('button'); b.className = 'hb'; b.id = 'rotB'; b.title = 'Tự xoay 360° quanh điểm đang quan sát (nhấp đúp vào một dụng cụ để xoay quanh dụng cụ đó)'; b.innerHTML = '🔄 <span>Xoay 360°</span>';
+      b.onclick = () => { controls.autoRotate = !controls.autoRotate; b.classList.toggle('on', controls.autoRotate); }; hd.insertBefore(b, snd || null); } }
   // Lăn chuột: phóng to/thu nhỏ từ từ, tỉ lệ theo độ lăn (thay cho bước nhảy của OrbitControls)
   let zoomD = null;
   host.addEventListener('wheel', e => {
@@ -228,6 +234,15 @@ export function createLab(host, o = {}) {
     down = null;
   };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  // nhấp đúp vào một vật: đưa tâm xoay về vật đó (rồi kéo / bấm "Xoay 360°" để quan sát mọi phía)
+  el.addEventListener('dblclick', e => {
+    setPtr(e); const vis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+    const inRoom = o => { for (; o; o = o.parent) if (o === room) return true; return false; };
+    const h = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && vis(h.object) && !inRoom(h.object));
+    if (!h) return; const off = camera.position.clone().sub(controls.target), d = Math.min(off.length(), .32);
+    const t1 = h.point.clone(); t1.y = Math.max(t1.y, .02);
+    zoomD = null; tween = { p0: camera.position.clone(), p1: t1.clone().add(off.normalize().multiplyScalar(d)), t0: controls.target.clone(), t1, k: 0, dur: .7 };
+  });
 
   const lab = {
     THREE, scene, camera, renderer, controls, room, sun, host, lights: { hemi, sun, fill },
@@ -245,6 +260,26 @@ export function createLab(host, o = {}) {
       const l = new CSS2DObject(d); l.position.set(...off); obj.add(l); labels.push(l); return l;
     },
     showLabels(on) { lr.domElement.classList.toggle('off', !on); },
+    /** điểm trên mặt bàn (y = 0) dưới vị trí màn hình (clientX, clientY); null nếu ngoài khung 3D */
+    tablePoint(cx, cy) {
+      const r = renderer.domElement.getBoundingClientRect(); if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) return null;
+      ptr.set((cx - r.left) / r.width * 2 - 1, -(cy - r.top) / r.height * 2 + 1); ray.setFromCamera(ptr, camera);
+      const p = V(); if (!ray.ray.intersectPlane(new THREE.Plane(V(0, 1, 0), 0), p)) return null; return p;
+    },
+    /** nhấn giữ một nút (trong tủ / kho) rồi kéo thả vào khung 3D: onDrop(điểm trên bàn). Bấm thường vẫn là click. */
+    dragFromUI(btn, label, onDrop) {
+      btn.style.touchAction = 'pan-y';
+      btn.addEventListener('pointerdown', e => {
+        if (e.button) return; const x0 = e.clientX, y0 = e.clientY; let gh = null;
+        const mv = ev => { if (!gh && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10) { gh = document.createElement('div'); gh.className = 'dragghost'; gh.innerHTML = label + '<small>Thả lên bàn thí nghiệm</small>'; document.body.appendChild(gh); document.getElementById('side')?.classList.remove('open'); }
+          if (gh) { gh.style.left = ev.clientX + 'px'; gh.style.top = ev.clientY + 'px'; ev.preventDefault(); } };
+        const end = ev => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+          if (!gh) return; gh.remove(); const p = ev.type == 'pointerup' ? lab.tablePoint(ev.clientX, ev.clientY) : null;
+          btn.dataset.dragged = '1'; setTimeout(() => delete btn.dataset.dragged, 50); if (p) onDrop(p); };
+        addEventListener('pointermove', mv, { passive: false }); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+      });
+      btn.addEventListener('click', e => { if (btn.dataset.dragged) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    },
     /** (kiểm thử) đặt camera, vẽ một khung và phủ ảnh lên sân khấu; gọi lại không tham số để bỏ */
     /** (kiểm thử) chạy nhanh n giây mô phỏng khi trang bị ẩn */
     pump(sec = 1, dt = 1 / 30) { for (let i = 0; i < sec / dt; i++) frame(dt); return 'ok'; },
