@@ -26,7 +26,9 @@ const stage = shell({ title: 'Phòng thực hành tự do', sub: 'Hoá – Lý �
   { id: 'ps', title: 'Đang chọn', html: `<div id="selp"></div>` },
   { id: 'ph', title: 'Hướng dẫn', html: `<ul>
 <li>Bàn thực hành ban đầu để trống. Mở <b>Kho dụng cụ</b> hoặc <b>Tủ hoá chất</b>, bấm vào thứ cần dùng để lấy ra bàn.</li>
-<li><b>Kéo</b> dụng cụ để di chuyển; <b>bấm</b> vào dụng cụ để thao tác hoặc chọn. Kéo vùng trống để xoay bàn, lăn chuột / chụm hai ngón để phóng to.</li>
+<li>Trong kho / tủ: bấm để lấy ra chỗ trống, hoặc <b>nhấn giữ chuột rồi kéo thả</b> tới vị trí mong muốn trên bàn.</li>
+<li><b>Kéo</b> dụng cụ để di chuyển; <b>bấm</b> vào dụng cụ để thao tác hoặc chọn.</li>
+<li><b>Xoay</b>: nhấn giữ và kéo vùng trống để xoay bàn (360° theo chiều ngang); <b>nhấp đúp</b> vào một dụng cụ để xoay quanh dụng cụ đó; nút <b>🔄 Xoay 360°</b> ở trên để bàn tự quay. Lăn chuột / chụm hai ngón để phóng to.</li>
 <li><b>Đèn cồn</b>: bấm lần 1 mở nắp → bấm lần 2 quẹt diêm châm lửa → bấm lần 3 đậy nắp để tắt.</li>
 <li><b>Ống nghiệm</b>: thả vào lỗ của giá ống nghiệm; thả lên đèn cồn để kẹp bằng kẹp gỗ và hơ nóng; chọn ống rồi bấm “Cầm lên quan sát”.</li>
 <li><b>Đun cốc / bình</b>: đặt kiềng, kéo đèn cồn vào giữa kiềng, thả cốc lên lưới, châm lửa. Thả nhiệt kế vào cốc để đo nhiệt độ.</li>
@@ -42,9 +44,10 @@ const KC = { hoa: 'Hoá học', ly: 'Vật lý', sinh: 'Sinh học' }; let kc = 
 function drawKho() {
   const L = KHO.filter(k => k.cat == kc);
   $('#kho').innerHTML = `<div class="row">${Object.keys(KC).map(c => `<button class="btn ${kc == c ? 'on' : 'g'}" data-kc="${c}" data-keep>${KC[c]}</button>`).join('')}</div>
-  <div class="row">${L.map(k => `<button class="btn g" data-k="${k.id}">${k.ic} ${k.n}</button>`).join('')}</div><p class="sm">Bấm để lấy dụng cụ ra bàn thực hành.</p>`;
+  <div class="row">${L.map(k => `<button class="btn g" data-k="${k.id}">${k.ic} ${k.n}</button>`).join('')}</div><p class="sm">Bấm để lấy dụng cụ ra chỗ trống trên bàn, hoặc <b>nhấn giữ rồi kéo thả</b> vào đúng vị trí mong muốn.</p>`;
   $('#kho').querySelectorAll('[data-kc]').forEach(b => b.onclick = () => { kc = b.dataset.kc; drawKho(); });
-  $('#kho').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const it = sb.take(b.dataset.k); if (it) toast('Đã lấy <b>' + it.name + '</b> ra bàn.'); });
+  $('#kho').querySelectorAll('[data-k]').forEach(b => { b.onclick = () => { const it = sb.take(b.dataset.k); if (it) toast('Đã lấy <b>' + it.name + '</b> ra bàn.'); };
+    lab.dragFromUI(b, b.textContent, p => { const it = sb.take(b.dataset.k, p); if (it) toast('Đã đặt <b>' + it.name + '</b> lên bàn.'); }); });
 }
 // ----- Tủ hoá chất -----
 const TS = { g: 'vc', st: 'l' }, GN = { vc: 'Vô cơ', hc: 'Hữu cơ' }, SN = { r: 'Rắn', l: 'Lỏng', k: 'Khí' };
@@ -53,10 +56,11 @@ function drawTu() {
   $('#tu').innerHTML = `<div class="row">${Object.keys(GN).map(g => `<button class="btn ${TS.g == g ? 'on' : 'g'}" data-tg="${g}" data-keep>${GN[g]}</button>`).join('')}</div>
   <div class="row">${Object.keys(SN).map(k => `<button class="btn ${TS.st == k ? 'on' : 'g'}" data-ts="${k}" data-keep>${SN[k]}</button>`).join('')}</div>
   <div class="row">${L.map(c => `<button class="btn g" data-c="${c.id}" title="${c.f}"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#${new THREE.Color(c.c).getHexString()};border:1px solid #888"></i> ${c.n} <small>${c.f}</small></button>`).join('')}</div>
-  <p class="sm">Bấm để lấy lọ / đĩa / bình khí ra bàn. Sau đó chọn ống nghiệm hoặc cốc, rồi bấm vào lọ hoá chất để cho vào.</p>`;
+  <p class="sm">Bấm (hoặc <b>nhấn giữ rồi kéo thả</b>) để đặt lọ / đĩa / bình khí lên bàn – hoá chất <b>chưa</b> được cho vào ống. Muốn cho vào: chọn ống nghiệm / cốc, rồi bấm vào lọ hoá chất trên bàn.</p>`;
   $('#tu').querySelectorAll('[data-tg]').forEach(b => b.onclick = () => { TS.g = b.dataset.tg; drawTu(); });
   $('#tu').querySelectorAll('[data-ts]').forEach(b => b.onclick = () => { TS.st = b.dataset.ts; drawTu(); });
-  $('#tu').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const it = sb.takeChem(b.dataset.c); if (it) toast('Đã lấy <b>' + it.name + '</b> ra bàn.'); });
+  $('#tu').querySelectorAll('[data-c]').forEach(b => { b.onclick = () => { const it = sb.takeChem(b.dataset.c); if (it) toast('Đã lấy <b>' + it.name + '</b> ra bàn.'); };
+    lab.dragFromUI(b, b.textContent, p => { const it = sb.takeChem(b.dataset.c, p); if (it) toast('Đã đặt <b>' + it.name + '</b> lên bàn.'); }); });
 }
 drawKho(); drawTu();
 // thanh công cụ nổi
