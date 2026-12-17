@@ -58,7 +58,7 @@ function bulbLamp(parent, x, y, z, { r = .02 } = {}) {   // đèn bàn có chao
   const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(.035, .04, .012, 32), MAT.plastic(0x2a2e33, .5)); base.position.y = -y + .006; g.add(base);
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, y, 12), MAT.metal(0xc8cdd2, .3)); rod.position.y = -y / 2; g.add(rod);
-  const shade = new THREE.Mesh(lathe([[.012, -.02], [.04, .035], [.042, .035], [.014, -.022]], 32), new THREE.MeshStandardMaterial({ color: 0x2b6cb0, roughness: .4, side: THREE.DoubleSide })); shade.rotation.z = Math.PI / 2; g.add(shade);
+  const shade = new THREE.Mesh(lathe([[.012, -.02], [.04, .035], [.042, .035], [.014, -.022]], 32), new THREE.MeshStandardMaterial({ color: 0x2b6cb0, roughness: .4, side: THREE.DoubleSide })); shade.rotation.z = -Math.PI / 2; g.add(shade);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshStandardMaterial({ color: 0xfff6e0, emissive: 0xffe0a0, emissiveIntensity: 0, roughness: .2 })); bulb.position.x = .01; g.add(bulb);
   const pl = new THREE.PointLight(0xffe8c0, 0, 1.2, 2); pl.position.x = .02; g.add(pl);
   return { g, set(on, k = 1) { bulb.material.emissiveIntensity = on ? 2.5 * k : 0; pl.intensity = on ? .6 * k : 0; } };
@@ -73,8 +73,8 @@ lab.label(cellG, 'Pin quang điện', [0, .07, 0]);
 const G = meter(lab, [-.42, 0, -.1], { kind: 'G', max: 5, step: .5, center: false, label: 'Điện kế' }); void G;
 const lampA = bulbLamp(A, -.1, .06, 0); lab.label(lampA.g, 'Đèn (bấm để bật)', [0, .06, 0]);
 const LA = { on: false, x: -.1 };
-lab.clickable(lampA.g, () => { LA.on = !LA.on; updA(); });
-lab.draggable({ obj: lampA.g, axis: new THREE.Vector3(1, 0, 0), min: -.18, max: .0, get: () => LA.x, set(v) { LA.x = v; lampA.g.position.x = v; updA(); } });
+let lx0 = 0, lMoved = false; // bấm (không kéo) thì bật/tắt, kéo thì di chuyển đèn
+lab.draggable({ obj: lampA.g, axis: new THREE.Vector3(1, 0, 0), min: -.18, max: .0, get: () => LA.x, onStart() { lx0 = LA.x; lMoved = false; }, onEnd() { if (!lMoved) { LA.on = !LA.on; updA(); } }, set(v) { if (Math.abs(v - lx0) > .004) lMoved = true; LA.x = v; lampA.g.position.x = v; updA(); } });
 { const a = A.localToWorld(new THREE.Vector3(.075, .03, .015)), b = G.term(0), c2 = G.term(1); scene.add(cable([a.x, a.y, a.z], [b.x, b.y, b.z], { color: 0xc92a2a, sag: .03, r: .0016 })); scene.add(cable([a.x, a.y, a.z - .03], [c2.x, c2.y, c2.z], { color: 0x222222, sag: .03, r: .0016 })); }
 function updA() { lampA.set(LA.on); const d = .06 - LA.x, I = LA.on ? clamp(.0144 / (d * d) * .9, 0, 5.2) : 0; G.set(I); if (S.view == 'a') say(LA.on ? `Bật đèn: kim điện kế <b>lệch</b> (≈ ${fmt(I, 1)} vạch) – pin quang điện nhận năng lượng ánh sáng, chuyển hoá thành điện năng. Đèn càng gần, kim lệch càng nhiều.` : 'Chưa bật đèn: kim điện kế chỉ số 0, pin quang điện không phát điện.'); }
 
