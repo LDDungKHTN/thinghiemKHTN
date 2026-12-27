@@ -1,0 +1,16 @@
+{
+  "name": "thinghiem-khtn-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Thí nghiệm ảo 3D – Khoa học tự nhiên 6, 7, 8, 9 (Kết nối tri thức)",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
